@@ -1,5 +1,5 @@
 /* Keeps the whole app on the phone. It only ever touches its own page copies, never saved data. */
-const V='fitness-app-db208047-20261231062502',MARK='fitness-app-page',PAGE='./index.html',FILES=['./icon.png','./manifest.webmanifest'];
+const V='fitness-app-0a22c577-20261231154504',MARK='fitness-app-page',PAGE='./index.html',FILES=['./icon.png','./manifest.webmanifest'];
 /* a sign-in page from hotel Wi-Fi must never replace the app */
 const good=async r=>!!r&&r.ok&&!r.redirected&&(await r.clone().text()).includes(MARK);
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(V),r=await fetch(PAGE,{cache:'reload'});if(!(await good(r)))throw new Error('page');
